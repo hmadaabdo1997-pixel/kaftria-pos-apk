@@ -32,16 +32,16 @@ jobs:
 
       - name: Install Flet and dependencies
         run: |
-          pip install --upgrade pip
+          python -m pip install --upgrade pip
           pip install flet==0.25.2
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
       - name: Build Android APK
         run: |
-          flet build apk --project "alkatl_pos" --product "كاشير كافتريا التكل" --org "com.alkatl.pos" --build-version "1.0.0"
+          flet build apk . --product "كاشير كافتريا التكل" --org "com.alkatl.pos"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: كاشير-كافتريا-التكل-APK
+          name: APK-كاشير-كافتريا-التكل
           path: build/apk/*.apk
