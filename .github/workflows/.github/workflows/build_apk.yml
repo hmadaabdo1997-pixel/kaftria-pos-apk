@@ -1,0 +1,46 @@
+name: Build Android APK - كاشير كافتريا التكل
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: استنساخ المشروع
+        uses: actions/checkout@v4
+
+      - name: إعداد Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: إعداد Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: إعداد Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+
+      - name: تثبيت Flet
+        run: |
+          pip install --upgrade pip
+          pip install flet==0.25.2
+
+      - name: بناء ملف الأندرويد APK
+        run: |
+          flet build apk --project "alkatl_pos" --product "كاشير كافتريا التكل" --org "com.alkatl.pos" --build-version "1.0.0"
+
+      - name: رفع ملف APK للتحميل
+        uses: actions/upload-artifact@v4
+        with:
+          name: كاشير-كافتريا-التكل-APK
+          path: build/apk/*.apk
